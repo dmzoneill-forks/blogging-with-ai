@@ -62,6 +62,7 @@ class WordpressController:
             "caption": caption,
             "alt_text": alt_text
         }
-        r = requests.post(f'{self.config["wordpress"]["host"]}/wp-json/wp/v2/media', headers=headers,
-                          files={'file': open(image_path, 'rb')}, data=data)
+        with open(image_path, 'rb') as f:
+            r = requests.post(f'{self.config["wordpress"]["host"]}/wp-json/wp/v2/media', headers=headers,
+                              files={'file': f}, data=data)
         return r.json()['id']
